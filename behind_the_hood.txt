@@ -1,0 +1,19 @@
+1. What the Included Libraries Do
+The stb Image Libraries (stb_image.h & stb_image_write.h)
+Files like .png or .jpg aren't just raw color grids—they are heavily compressed binary files using complex algorithms like Huffman coding or Discrete Cosine Transforms.
+
+stb_image.h: Reads raw compressed bytes from disk, decompresses them, and hands us a clean, uncompressed array of numbers in memory representing Red, Green, and Blue values (0 to 255) for every pixel.
+
+stb_image_write.h: Takes our modified array of RGB numbers from RAM, compresses it back into the PNG file format, and writes it to disk.
+
+Why the #define STB_IMAGE_IMPLEMENTATION line?
+
+stb libraries are "header-only." Usually, C++ libraries separate code into .h (declarations) and .cpp (implementations). stb puts both in one file. Defining STB_IMAGE_IMPLEMENTATION in one .cpp file tells the compiler: "Generate the actual C library code right here."
+
+Standard C++ Headers
+<cstdint>: Gives us explicit fixed-width data types like uint8_t (an 8-bit unsigned integer, exactly 0 to 255). Standard C++ int is usually 32-bit (4 bytes), which wastes memory when an RGB color only needs 1 byte per channel.
+
+<vector>: C++'s dynamic array container. It manages heap memory for us so we don't have to manually call new or delete.
+
+2. What Image.hpp Does Under the Hood
+The entire purpose of Image.hpp is to give us a clean 2D coordinate system (x, y) while keeping all pixel data stored in a single 1D contiguous block of memory.
