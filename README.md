@@ -6,7 +6,7 @@ Instead of traditional cropping or scaling—which can distort key subjects or c
 
 ---
 
-## 🌟 Visual Results
+##  Visual Results
 
 | Original Image (1000px Wide) | Seam Carved (700px Wide) |
 | :---: | :---: |
@@ -16,7 +16,7 @@ Instead of traditional cropping or scaling—which can distort key subjects or c
 
 ---
 
-## 🚀 Features
+##  Features
 
 * **Zero External Dependencies:** Built using standard modern C++ and header-only [`stb`](https://github.com/nothings/stb) libraries for JPEG/PNG decoding.
 * **Cache-Friendly Data Layout:** Uses a contiguous flat 1D memory array (`std::vector<RGB>`) with flattened index mapping (`y * width + x`) to maximize L1/L2 CPU cache hits.
@@ -26,7 +26,7 @@ Instead of traditional cropping or scaling—which can distort key subjects or c
 
 ---
 
-## 🧠 How the Algorithm Works
+##  How the Algorithm Works
 
 
 ```
@@ -54,7 +54,7 @@ Instead of traditional cropping or scaling—which can distort key subjects or c
 
 ---
 
-## 🛠️ Building & Running
+##  Building & Running
 
 ### Prerequisites
 
@@ -77,8 +77,5 @@ Pass the input image, desired output path, and target width (in pixels):
 ```bash
 ./seam_carver assets/img_1000x1000.jpg assets/output_700.png 700
 
-```
-
----
 
 ```
